@@ -1,0 +1,437 @@
+{
+  "entities": {
+    "Book": {
+      "title": "Book",
+      "description": "A book available for sale in the 3D bookstore catalog.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Book title"
+        },
+        "author": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Author full name"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Architecture", "Botany", "Astronomy", "Essays", "Fiction", "Design"],
+          "description": "Book category"
+        },
+        "price": {
+          "type": "number",
+          "description": "Unit price in USD"
+        },
+        "stock": {
+          "type": "integer",
+          "description": "Available stock count"
+        },
+        "pages": {
+          "type": "integer",
+          "description": "Number of printed pages"
+        },
+        "binding": {
+          "type": "string",
+          "enum": ["Hardcover", "Clothbound", "Smyth-Sewn Paperback", "Archival Folio"],
+          "description": "Book binding format"
+        },
+        "isbn": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 24,
+          "description": "ISBN identifier"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1500,
+          "description": "Editorial synopsis"
+        },
+        "coverImage": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Local asset path for cover image"
+        },
+        "coverColor": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "maxLength": 7,
+          "description": "Hex color for 3D book cover board"
+        },
+        "accentColor": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "maxLength": 7,
+          "description": "Hex color for 3D foil lettering and bookmark"
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Whether the book appears on the 3D showcase stage"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "title",
+        "author",
+        "category",
+        "price",
+        "stock",
+        "pages",
+        "binding",
+        "isbn",
+        "description",
+        "coverImage",
+        "coverColor",
+        "accentColor",
+        "featured",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PickupPoint": {
+      "title": "PickupPoint",
+      "description": "Admin-managed pickup hub or delivery zone setting point.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "zone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "address": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "city": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "postalCode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        },
+        "deliveryFee": {
+          "type": "number"
+        },
+        "freeThreshold": {
+          "type": "number"
+        },
+        "etaHours": {
+          "type": "integer"
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "name",
+        "zone",
+        "address",
+        "city",
+        "postalCode",
+        "lat",
+        "lng",
+        "deliveryFee",
+        "freeThreshold",
+        "etaHours",
+        "active",
+        "updatedAt"
+      ]
+    },
+    "StoreConfig": {
+      "title": "StoreConfig",
+      "description": "Global store dispatch hub coordinates and shipping pricing parameters.",
+      "type": "object",
+      "properties": {
+        "storeName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "hubAddress": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "hubCity": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "hubLat": {
+          "type": "number"
+        },
+        "hubLng": {
+          "type": "number"
+        },
+        "baseRatePerKm": {
+          "type": "number"
+        },
+        "defaultFreeThreshold": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "storeName",
+        "hubAddress",
+        "hubCity",
+        "hubLat",
+        "hubLng",
+        "baseRatePerKm",
+        "defaultFreeThreshold",
+        "updatedAt"
+      ]
+    },
+    "UserLocation": {
+      "title": "UserLocation",
+      "description": "Private customer delivery/pickup location setting point.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["delivery", "pickup"]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "city": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "postalCode": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "landmark": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "pickupPointId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "mode",
+        "label",
+        "address",
+        "city",
+        "postalCode",
+        "landmark",
+        "pickupPointId",
+        "lat",
+        "lng",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer book order with delivery location snapshot and status.",
+      "type": "object",
+      "properties": {
+        "orderNumber": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 24
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "customerEmail": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "customerPhone": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 30
+        },
+        "deliveryMode": {
+          "type": "string",
+          "enum": ["delivery", "pickup"]
+        },
+        "locationLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "deliveryAddress": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "deliveryCity": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "deliveryPostalCode": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "deliveryLat": {
+          "type": "number"
+        },
+        "deliveryLng": {
+          "type": "number"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["Cash on Delivery", "Pay at Pickup", "Card Invoice"]
+        },
+        "items": {
+          "type": "array",
+          "description": "Bounded list of ordered book line items (max 25)"
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "shippingFee": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "preparing", "shipped", "delivered", "cancelled"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderNumber",
+        "userId",
+        "customerName",
+        "customerEmail",
+        "customerPhone",
+        "deliveryMode",
+        "locationLabel",
+        "deliveryAddress",
+        "deliveryCity",
+        "deliveryPostalCode",
+        "deliveryLat",
+        "deliveryLng",
+        "paymentMethod",
+        "items",
+        "subtotal",
+        "shippingFee",
+        "total",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized store administrator record keyed by user UID.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "grantedAt"]
+    }
+  },
+  "firestore": {
+    "/books/{bookId}": {
+      "schema": { "$ref": "#/entities/Book" },
+      "description": "Publicly readable book catalog managed by administrators."
+    },
+    "/pickupPoints/{pointId}": {
+      "schema": { "$ref": "#/entities/PickupPoint" },
+      "description": "Publicly readable store pickup hubs and delivery zone points managed by administrators."
+    },
+    "/storeConfig/{configId}": {
+      "schema": { "$ref": "#/entities/StoreConfig" },
+      "description": "Store dispatch origin coordinates and shipping settings."
+    },
+    "/userLocations/{userId}": {
+      "schema": { "$ref": "#/entities/UserLocation" },
+      "description": "Private saved delivery/pickup location setting point per user."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer book orders with owner-scoped read/create and admin status management."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Registry of additional store administrator UIDs."
+    }
+  }
+}

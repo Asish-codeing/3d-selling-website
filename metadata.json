@@ -1,0 +1,8 @@
+{
+  "name": "Vellum Press",
+  "description": "Interactive 3D literary bookstore with admin inventory management, customer order tracking, and delivery location point selection.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
